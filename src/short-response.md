@@ -17,7 +17,7 @@ What are the core principles of encapsulation in object-oriented programming?
 
 ### Response 1
 
-Your response here...
+Encapsulation in object-oriented programming (OOP) is the idea of bundling data and the methods that act on that data together within a single unit, usually a class. It also involves restricting direct access to some of an object’s internal details, often by using private variables or methods. This helps protect the object’s state from unintended changes and keeps the internal implementation hidden, promoting cleaner and more maintainable code. In short, encapsulation helps create a clear boundary between an object’s internal logic and how other parts of the program interact with it.
 
 ---
 
@@ -39,7 +39,15 @@ First, define what a **closure** is in your own words and then explain how this 
 
 ### Response 2
 
-Your response here...
+A closure is when an inner function “remembers” and can still access variables from the outer function where it was created — even after that outer function has finished running.
+
+In this example, the inner arrow function inside 
+
+```js
+map() — (num) => num * multiplier
+```
+
+ is a closure because it uses the multiplier variable from the outer multiplyNumsBy function. Even though multiplier isn’t defined inside the map() callback, the inner function still has access to it through closure, allowing it to multiply each number correctly.
 
 ---
 
@@ -76,4 +84,28 @@ Finally, update the code snippet above to fix it.
 
 ### Response 3
 
-Your response here...
+The this keyword in JavaScript refers to the object that owns or is calling the current function. It lets you access that object’s properties and methods from within the function.
+
+In this example, the makeNoise method doesn’t work because it’s written as an arrow function, and arrow functions don’t have their own this. Instead, they use the this value from the scope in which they were created (in this case, the outer function makeAnimal). That means this doesn’t refer to the animal object, which is why this.name and this.species are undefined.
+
+To fix it while keeping an arrow function, you can have the function access the parameters directly instead of using this:
+
+```js
+
+const makeAnimal = (name, species, sound) => {
+  const animal = {
+    name,
+    species,
+    makeNoise: () => {
+      console.log(`${name} the ${species} says ${sound}`);
+    }
+  };
+  return animal;
+};
+
+const betty = makeAnimal('betty', 'cat', 'meow');
+betty.makeNoise(); // betty the cat says meow
+
+const bugs = makeAnimal('bugs', 'bunny', 'whatsup doc');
+bugs.makeNoise(); // bugs the bunny says whatsup doc
+```
